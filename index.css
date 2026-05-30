@@ -1,0 +1,534 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CSS VARIABLES
+   ========================================================================== */
+:root {
+  /* Typography */
+  --font-heading: 'League Spartan', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Harmonious Color Palette */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-dark-grey: #a1a1a1;
+  --color-very-dark-grey: #111111;
+  --color-hover-grey: #454545;
+  --color-backdrop: rgba(0, 0, 0, 0.5);
+
+  /* Transitions */
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.2s ease;
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-white);
+  color: var(--color-very-dark-grey);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE (ASYNCHRONOUS MODERN GRID)
+   ========================================================================== */
+.main-container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   TOP SECTION (HERO SLIDER GRID)
+   ========================================================================== */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* 1. Left Column: Slider Image & Header */
+.slider-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 375 / 360; /* Mobile aspect ratio */
+  overflow: hidden;
+  background-color: var(--color-very-dark-grey);
+}
+
+.slides-images-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slide-picture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-picture.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.slide-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 2. Premium Navigation Header */
+.main-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 1000;
+  transition: background-color var(--transition-smooth), padding var(--transition-smooth);
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+  padding: 0.5rem;
+  margin-left: -0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-icon {
+  display: none;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-white);
+  text-decoration: none;
+  letter-spacing: -0.06em;
+  margin: 0 auto; /* Centered on mobile */
+  transform: translateY(-2px);
+  transition: opacity var(--transition-smooth);
+}
+
+.nav-menu {
+  display: none; /* Hidden on mobile by default */
+}
+
+/* Morphing Navigation Active State */
+.main-header.nav-open {
+  background-color: var(--color-white);
+  padding: 2.5rem 1.5rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.main-header.nav-open .logo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.main-header.nav-open .menu-toggle .hamburger-icon {
+  display: none;
+}
+
+.main-header.nav-open .menu-toggle .close-icon {
+  display: block;
+}
+
+.main-header.nav-open .menu-toggle .close-icon path {
+  fill: var(--color-hover-grey);
+}
+
+.main-header.nav-open .nav-menu {
+  display: block;
+  position: absolute;
+  left: 4.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.main-header.nav-open .nav-list {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.main-header.nav-open .nav-link {
+  color: var(--color-black);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: lowercase;
+  letter-spacing: -0.02em;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.main-header.nav-open .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-black);
+  transition: width var(--transition-smooth), left var(--transition-smooth);
+}
+
+.main-header.nav-open .nav-link:hover::after,
+.main-header.nav-open .nav-link.active::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Menu Backdrop */
+.menu-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 900;
+  transition: opacity var(--transition-smooth);
+}
+
+.menu-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 3. Slider Controls (Arrows) */
+.slider-controls {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 112px;
+  height: 56px;
+  display: flex;
+  z-index: 100;
+}
+
+.arrow-btn {
+  width: 50%;
+  height: 100%;
+  background-color: var(--color-black);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.arrow-btn:hover {
+  background-color: var(--color-hover-grey);
+}
+
+.arrow-btn svg {
+  width: 10px;
+  height: 18px;
+}
+
+/* 4. Right Column: Slider Text Content */
+.slider-text-container {
+  background-color: var(--color-white);
+  padding: 4.5rem 2rem 5rem 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.slides-text-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.slide-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-content.active {
+  display: block;
+}
+
+.slide-content.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-heading {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--color-black);
+  margin-bottom: 1.2rem;
+}
+
+.slide-description {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--color-dark-grey);
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+}
+
+.shop-now-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.7em;
+  transition: color var(--transition-fast);
+}
+
+.shop-arrow-icon {
+  margin-left: 1.5rem;
+  transform: translateX(0);
+  transition: transform var(--transition-smooth);
+}
+
+.shop-now-link:hover {
+  color: var(--color-dark-grey);
+}
+
+.shop-now-link:hover .shop-arrow-icon {
+  transform: translateX(8px);
+}
+.shop-now-link:hover .shop-arrow-icon path {
+  fill: var(--color-dark-grey);
+}
+
+/* ==========================================================================
+   BOTTOM SECTION (ABOUT BRAND GRID)
+   ========================================================================== */
+.about-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.about-image-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-text-col {
+  background-color: var(--color-white);
+  padding: 4.5rem 2rem 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-heading {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  color: var(--color-black);
+  margin-bottom: 1.2rem;
+}
+
+.about-description {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--color-dark-grey);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (DESKTOP LAYOUT)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  
+  /* Top Half: 58vw Left / 42vw Right */
+  .hero-section {
+    display: grid;
+    grid-template-columns: 58fr 42fr;
+    height: 65vh;
+    min-height: 480px;
+    max-height: 640px;
+    width: 100%;
+  }
+
+  .slider-image-container {
+    height: 100%;
+    aspect-ratio: auto; /* Fluid height inside grid */
+    overflow: visible;
+  }
+
+  /* Navigation Header on Desktop */
+  .main-header {
+    padding: 4rem 4rem;
+    gap: 4rem;
+    justify-content: flex-start;
+  }
+
+  .menu-toggle {
+    display: none; /* No hamburger on desktop */
+  }
+
+  .logo {
+    margin: 0;
+    color: var(--color-white);
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .nav-menu {
+    display: block;
+    position: static;
+    transform: none;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+
+  .nav-link {
+    color: var(--color-white);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: lowercase;
+    position: relative;
+    padding-bottom: 8px;
+    transition: color var(--transition-fast);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-white);
+    transition: width var(--transition-smooth), left var(--transition-smooth);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+    left: 0;
+  }
+
+  /* Desktop Slider Controls adjacent to bottom-right image */
+  .slider-controls {
+    left: 100%;
+    right: auto;
+    width: 160px;
+    height: 80px;
+    transform: none; /* Perfect alignment extending into right column */
+  }
+
+  .arrow-btn svg {
+    width: 14px;
+    height: 24;
+  }
+
+  /* Right Text Column on Desktop */
+  .slider-text-container {
+    height: 100%;
+    padding: 2rem 5vw 2rem 6vw;
+  }
+
+  .slide-heading {
+    font-size: 2.8rem;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .slide-description {
+    margin-bottom: 2rem;
+  }
+
+  /* Bottom Section: Asymmetrical Grid 30% / 40% / 30% */
+  .about-section {
+    display: grid;
+    grid-template-columns: 29.3fr 41.4fr 29.3fr;
+    height: calc(100vh - 65vh);
+    min-height: 250px;
+    max-height: 380px;
+    width: 100%;
+  }
+
+  .about-image-col {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .about-text-col {
+    height: 100%;
+    padding: 2rem 4vw;
+  }
+  
+  .about-heading {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Ultra-wide Screen Padding Adjustments */
+@media (min-width: 1440px) {
+  .slide-heading {
+    font-size: 3.2rem;
+  }
+  .about-text-col {
+    padding: 2rem 5vw;
+  }
+}

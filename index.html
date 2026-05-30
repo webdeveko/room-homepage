@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Room - Modern furniture store providing high-fidelity, high-quality, and innovative designs for your home and office. Explore our modern collection now.">
+  <title>Room - Modern Furniture Store</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=League+Spartan:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Main Grid Wrapper -->
+  <main class="main-container">
+    
+    <!-- TOP SECTION: Hero slider & content -->
+    <section class="hero-section" aria-label="Featured Products Slider">
+      
+      <!-- Left Column: Slider Images & Header Overlay -->
+      <div class="slider-image-container">
+        
+        <!-- Premium Navigation Header -->
+        <header class="main-header" id="mainHeader">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+            <svg class="hamburger-icon" width="20" height="14" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 0h20v2H0zm0 6h20v2H0zm0 6h20v2H0z" fill="#FFF" fill-rule="evenodd"/>
+            </svg>
+            <svg class="close-icon" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.364 2.222l1.414 1.414L9.414 8l6.364 6.364-1.414 1.414L8 9.414l-6.364 6.364-1.414-1.414L6.586 8 .222 1.636 1.636.222 8 6.586z" fill="#FFF" fill-rule="evenodd"/>
+            </svg>
+          </button>
+          
+          <a href="#" class="logo" aria-label="Room furniture homepage">room</a>
+          
+          <nav class="nav-menu" id="navMenu">
+            <ul class="nav-list">
+              <li><a href="#" class="nav-link active">home</a></li>
+              <li><a href="#" class="nav-link">shop</a></li>
+              <li><a href="#" class="nav-link">about</a></li>
+              <li><a href="#" class="nav-link">contact</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- Slider Images Wrapper -->
+        <div class="slides-images-wrapper">
+          <picture class="slide-picture active" data-slide="1">
+            <img src="assets/hero-1.jpg" alt="A sleek modern black folding chair with dark leather details in a moody grey studio setting.">
+          </picture>
+          <picture class="slide-picture" data-slide="2">
+            <img src="assets/hero-2.jpg" alt="Two white architectural dining chairs next to a light-colored wooden table with a small green bonsai tree on top.">
+          </picture>
+          <picture class="slide-picture" data-slide="3">
+            <img src="assets/hero-3.jpg" alt="A bright yellow contemporary plastic chair next to a light mint green chair with metal legs.">
+          </picture>
+        </div>
+
+        <!-- Desktop/Mobile Shared Navigation Arrows -->
+        <div class="slider-controls" aria-label="Slider controls">
+          <button class="arrow-btn" id="prevBtn" aria-label="Previous slide">
+            <svg width="14" height="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 0L1 12l12 12" stroke="#FFF" stroke-width="2" fill="none" fill-rule="evenodd"/>
+            </svg>
+          </button>
+          <button class="arrow-btn" id="nextBtn" aria-label="Next slide">
+            <svg width="14" height="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 0l12 12L1 24" stroke="#FFF" stroke-width="2" fill="none" fill-rule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Slider Text Content -->
+      <div class="slider-text-container">
+        <div class="slides-text-wrapper">
+          
+          <!-- Slide 1 Text Content -->
+          <article class="slide-content active" data-slide="1" aria-hidden="false">
+            <h1 class="slide-heading">Manufactured with the best materials</h1>
+            <p class="slide-description">
+              Our modern furniture store provide a high level of quality. Our company has invested in advanced technology to ensure that every product is made as perfect and as consistent as possible. With three decades of experience in this industry, we understand what customers want for their home and office.
+            </p>
+            <a href="#" class="shop-now-link" id="shopBtn-1">
+              <span>S H O P&nbsp;&nbsp;&nbsp;N O W</span>
+              <svg width="40" height="12" xmlns="http://www.w3.org/2000/svg" class="shop-arrow-icon">
+                <path d="M34.002 0l-.003.003-2.4 2.4 1.4 1.4 4.3-4.3H0v2h37.3l-4.3 4.3 1.4 1.4 2.4-2.4.002.003L40 6z" fill="#000" fill-rule="nonzero"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Slide 2 Text Content -->
+          <article class="slide-content" data-slide="2" aria-hidden="true">
+            <h1 class="slide-heading">Discover innovative ways to decorate</h1>
+            <p class="slide-description">
+              We provide unmatched quality, comfort, and style for property owners across the country. Our experts combine form and function in bringing your vision to life. Create a room in your own style with our collection and make your property a reflection of you and what you love.
+            </p>
+            <a href="#" class="shop-now-link" id="shopBtn-2">
+              <span>S H O P&nbsp;&nbsp;&nbsp;N O W</span>
+              <svg width="40" height="12" xmlns="http://www.w3.org/2000/svg" class="shop-arrow-icon">
+                <path d="M34.002 0l-.003.003-2.4 2.4 1.4 1.4 4.3-4.3H0v2h37.3l-4.3 4.3 1.4 1.4 2.4-2.4.002.003L40 6z" fill="#000" fill-rule="nonzero"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Slide 3 Text Content -->
+          <article class="slide-content" data-slide="3" aria-hidden="true">
+            <h1 class="slide-heading">We are available all across the globe</h1>
+            <p class="slide-description">
+              With stores all over the world, it's easy for you to find furniture for your home or place of business. Locally, we're in most major cities throughout the country. Find the branch nearest you using our store locator. Any questions? Don't hesitate to contact us today.
+            </p>
+            <a href="#" class="shop-now-link" id="shopBtn-3">
+              <span>S H O P&nbsp;&nbsp;&nbsp;N O W</span>
+              <svg width="40" height="12" xmlns="http://www.w3.org/2000/svg" class="shop-arrow-icon">
+                <path d="M34.002 0l-.003.003-2.4 2.4 1.4 1.4 4.3-4.3H0v2h37.3l-4.3 4.3 1.4 1.4 2.4-2.4.002.003L40 6z" fill="#000" fill-rule="nonzero"/>
+              </svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BOTTOM SECTION: About block -->
+    <section class="about-section" aria-label="About Our Brand">
+      
+      <!-- Left Column: Dark Bedroom Image -->
+      <div class="about-image-col">
+        <img src="assets/about-dark.jpg" alt="A beautifully dimmed luxury bedroom setting with a low wooden bed, cozy dark armchairs, and a low wooden coffee table under low warm lighting.">
+      </div>
+
+      <!-- Middle Column: About Text -->
+      <div class="about-text-col">
+        <h2 class="about-heading">A B O U T&nbsp;&nbsp;&nbsp;O U R&nbsp;&nbsp;&nbsp;F U R N I T U R E</h2>
+        <p class="about-description">
+          Our multifunctional collection blends design and function to suit your individual taste. Make each room unique, or pick a cohesive theme that best express your interests and what inspires you. Find the furniture pieces you need, from traditional to contemporary styles or anything in between. Product specialists are available to help you create your dream space.
+        </p>
+      </div>
+
+      <!-- Right Column: White Chair Image -->
+      <div class="about-image-col">
+        <img src="assets/about-light.png" alt="A contemporary minimalist round white chair in a highly bright white setting with elegant shadows.">
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Mobile Menu Backdrop Overlay -->
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <!-- Custom Logic -->
+  <script src="index.js"></script>
+</body>
+</html>
